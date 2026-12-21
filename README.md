@@ -1,6 +1,6 @@
 # Multichain Crypto Wallet
 
-A Multichain crypto wallet library that supports Ethereum, Bitcoin, Solana, Waves and other EVM compatible blockchains E.g. Binance Smart Chain, Polygon, Avalanche etc.
+A Multichain crypto wallet library that supports Ethereum, Bitcoin, Solana, Waves, Nano (XNO, read-only for now) and other EVM compatible blockchains E.g. Binance Smart Chain, Polygon, Avalanche etc.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/iamnotstatic/multichain-crypto-wallet/main.yml)](https://github.com/iamnotstatic/multichain-crypto-wallet)
 [![Version](https://img.shields.io/npm/v/multichain-crypto-wallet)](https://github.com/iamnotstatic/multichain-crypto-wallet)
@@ -142,6 +142,13 @@ const wallet = await multichainWallet.createWallet({
   network: 'tron',
 });
 
+// Creating a Nano (XNO) wallet. 24-word BIP39 mnemonic, derivation path
+// m/44'/165'/<index>' (the one Ledger and most Nano wallets use).
+const wallet = multichainWallet.createWallet({
+  derivationPath: "m/44'/165'/0'", // Leave empty to use the default (index 0)
+  network: 'nano',
+});
+
 ```
 
 #### Response
@@ -201,6 +208,14 @@ const data = await multichainWallet.getBalance({
   network: 'tron',
   address: 'TDdHvW9nU1JaX1P7roYtDvjErTTR17GPJJ',
   rpcUrl: 'https://nile.trongrid.io',
+});
+
+// Get the Nano (XNO) balance of an address. Returns `balance` and `receivable`
+// (sent to the account but not yet received by its owner), both in XNO.
+const data = await multichainWallet.getBalance({
+  network: 'nano',
+  address: 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
+  rpcUrl: 'https://rpc.nano.to', // Any Nano node RPC; this public one is the default
 });
 ```
 
@@ -299,6 +314,14 @@ const wallet = multichainWallet.generateWalletFromMnemonic({
     'mushroom deliver work spray hire nuclear wrong deputy march six midnight outside motor differ adult',
   network: 'tron',
 });
+
+// Generate a Nano (XNO) wallet from mnemonic.
+const wallet = multichainWallet.generateWalletFromMnemonic({
+  mnemonic:
+    'edge defense waste choose enrich upon flee junk siren film clown finish luggage leader kid quick brick print evidence swap drill paddle truly occur',
+  derivationPath: "m/44'/165'/0'", // Leave empty to use the default (index 0)
+  network: 'nano',
+});
 ```
 
 #### Response
@@ -341,6 +364,13 @@ const address = multichainWallet.getAddressFromPrivateKey({
   privateKey:
     'fa01dc6efd5fd64e4897aadf255ae715cf34138c7ada5f6a7efb0bdd0bd9c8c4',
   network: 'tron',
+});
+
+// Get the address from the private key on the Nano network (64 hex characters).
+const address = multichainWallet.getAddressFromPrivateKey({
+  privateKey:
+    '3be4fc2ef3f3b7374e6fc4fb6e7bb153f8a2998b3b3dab50853eabe128024143',
+  network: 'nano',
 });
 ```
 
@@ -390,6 +420,12 @@ const receipt = await multichainWallet.getTransaction({
   hash: '34f27486cbe693d5182c4b5e18c1779d918668f86f396ed62a279d8b519b81cc',
   network: 'tron',
   rpcUrl: 'https://nile.trongrid.io',
+});
+
+// Get a block on the Nano network (blocks_info).
+const receipt = await multichainWallet.getTransaction({
+  hash: '991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948',
+  network: 'nano',
 });
 ```
 

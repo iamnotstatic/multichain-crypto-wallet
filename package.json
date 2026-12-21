@@ -19,6 +19,7 @@
     "test:sol": "tsdx test --testPathPattern=solana",
     "test:tron": "tsdx test --testPathPattern=tron",
     "test:waves": "tsdx test --testPathPattern=waves",
+    "test:nano": "tsdx test --testPathPattern=nano",
     "lint": "tsdx lint",
     "prepare": "tsdx build",
     "size": "size-limit",
@@ -84,6 +85,8 @@
     "typescript": "^4.6.3"
   },
   "dependencies": {
+    "@noble/curves": "^1.4.2",
+    "@noble/hashes": "^1.4.0",
     "@bitgo/utxo-lib": "https://github.com/ren-forks/bitgo-utxo-lib#b848585e65b42c48b98c207e72d7d3006c9a5da0",
     "@solana/spl-token": "^0.2.0",
     "@solana/web3.js": "^1.39.1",

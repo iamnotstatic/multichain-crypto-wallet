@@ -5,6 +5,7 @@ import ethereumHelper from '../../common/helpers/ethereumHelper';
 import solanaHelper from '../../common/helpers/solanaHelper';
 import wavesHelper from '../../common/helpers/wavesHelper';
 import tronHelper from '../../common/helpers/tronHelper';
+import nanoHelper from '../../common/helpers/nanoHelper';
 
 import {
   TransferPayload,
@@ -31,6 +32,7 @@ const networkHelpers: Record<Network, INetworkHelper> = {
   waves: wavesHelper,
   bitcoin: bitcoinHelper,
   'bitcoin-testnet': bitcoinHelper,
+  nano: nanoHelper,
 };
 
 /**
@@ -61,6 +63,14 @@ const supportedFeatures: Record<Network, string[]> = {
   'bitcoin-testnet': [...baseFeatures],
   waves: [...baseFeatures, 'getTokenInfo', 'smartContractCall'],
   tron: [...baseFeatures, 'getTokenInfo', 'smartContractCall'],
+  // Read-only for now: sending needs proof of work and a funded account to test.
+  nano: [
+    'createWallet',
+    'getAddressFromPrivateKey',
+    'generateWalletFromMnemonic',
+    'getBalance',
+    'getTransaction',
+  ],
 };
 
 /**
