@@ -215,7 +215,7 @@ const data = await multichainWallet.getBalance({
 const data = await multichainWallet.getBalance({
   network: 'nano',
   address: 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
-  rpcUrl: 'https://rpc.nano.to', // Any Nano node RPC; this public one is the default
+  rpcUrl: 'https://node.somenano.com/proxy', // Any Nano node RPC; this public one is the default
 });
 ```
 

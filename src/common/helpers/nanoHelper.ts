@@ -25,7 +25,7 @@ import { successResponse, toHex, fromHex } from '../utils';
  * https://docs.nano.org/integration-guides/key-management/
  */
 
-const DEFAULT_RPC_URL = 'https://rpc.nano.to';
+const DEFAULT_RPC_URL = 'https://node.somenano.com/proxy';
 const DEFAULT_PATH = "m/44'/165'/0'";
 const XNO_DECIMALS = 30; // 1 XNO = 10^30 raw
 const ALPHABET = '13456789abcdefghijkmnopqrstuwxyz';
